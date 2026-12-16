@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陳彤慈 — 個人作品集 | 3D 建模 · 角色設定 · 數位插畫</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f6f8;
+      --surface-hover: #efeff2;
+      --text-primary: #111111;
+      --text-secondary: #58585d;
+      --text-muted: #8a8a90;
+      --accent: #111111;
+      --accent-soft: rgba(17, 17, 17, 0.06);
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.07);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --container: 1180px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC",
+        -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 48px, var(--container));
+      margin-inline: auto;
+    }
+
+    /* ---------- 1. 頂部導覽列 ---------- */
+    .nav-wrap {
+      position: sticky;
+      top: 18px;
+      z-index: 50;
+      padding-top: 18px;
+      pointer-events: none;
+    }
+
+    .navbar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 28px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.3s var(--ease), background 0.3s var(--ease);
+    }
+
+    .navbar.is-scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+      background-color: var(--surface);
+      outline: none;
+    }
+
+    /* ---------- 2. 首屏自我介紹 & 互動預覽 ---------- */
+    .hero {
+      padding: clamp(56px, 7vw, 92px) 0 clamp(64px, 8vw, 108px);
+    }
+
+    .hero-intro {
+      max-width: 720px;
+      margin-bottom: clamp(40px, 5vw, 64px);
+    }
+
+    .hero-role {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease),
+        opacity 0.25s var(--ease);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background-color 0.25s var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+    }
+
+    /* 互動作品焦點區（對應線框圖：左大圖預覽 + 右側可滑動作品列表） */
+    .showcase-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(250px, 0.85fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .stage-main {
+      position: relative;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 440px;
+      height: clamp(420px, 54vh, 560px);
+      box-shadow: var(--shadow-sm);
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: box-shadow 0.35s var(--ease);
+    }
+
+    .stage-main:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .stage-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      transition: opacity 0.3s var(--ease), transform 0.5s var(--ease);
+    }
+
+    .stage-main:hover img {
+      transform: scale(1.015);
+    }
+
+    .stage-main.is-switching img {
+      opacity: 0;
+    }
+
+    .stage-caption {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .stage-caption-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .stage-caption-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stage-caption-hint {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .stage-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: clamp(420px, 54vh, 560px);
+      overflow-y: auto;
+      padding: 4px 6px 4px 2px;
+      scroll-snap-type: y proximity;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
+    }
+
+    .stage-rail::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .stage-rail::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.14);
+      border-radius: 99px;
+    }
+
+    .rail-item {
+      scroll-snap-align: start;
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      text-align: left;
+      transition: background-color 0.25s var(--ease), transform 0.25s var(--ease),
+        box-shadow 0.25s var(--ease);
+    }
+
+    .rail-item:hover {
+      background: var(--surface-hover);
+      transform: translateX(-2px);
+    }
+
+    .rail-item.is-active {
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .rail-thumb {
+      width: 96px;
+      height: 72px;
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .rail-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .rail-thumb.is-contain img {
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .rail-info {
+      min-width: 0;
+    }
+
+    .rail-cat {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .rail-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ---------- 3. 精選作品區（3 欄卡片） ---------- */
+    .section {
+      padding: clamp(64px, 8vw, 112px) 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(32px, 4vw, 48px);
+    }
+
+    .section-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
+        background-color 0.35s var(--ease);
+    }
+
+    .work-card:hover,
+    .work-card:focus-visible,
+    .work-card.is-inview {
+      background: #ffffff;
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      outline: none;
+    }
+
+    .work-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .work-media.is-contain {
+      background: #f9f9fb;
+      padding: 14px;
+    }
+
+    .work-media.is-contain img {
+      object-fit: contain;
+    }
+
+    .work-card:hover .work-media img {
+      transform: scale(1.03);
+    }
+
+    .work-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .work-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .work-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    /* 對應線框圖：滑動/懸停到該卡片時展開內文 */
+    .work-desc-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.35s var(--ease), opacity 0.3s var(--ease),
+        margin-top 0.35s var(--ease);
+    }
+
+    .work-card:hover .work-desc-wrap,
+    .work-card:focus-visible .work-desc-wrap,
+    .work-card.is-inview .work-desc-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 6px;
+    }
+
+    .work-desc {
+      overflow: hidden;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ---------- 4. 關於我與聯絡方式 ---------- */
+    .about-contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .about-block,
+    .contact-block {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4vw, 44px);
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.85;
+      margin-top: 16px;
+      margin-bottom: 24px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .contact-lead {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-top: 14px;
+      margin-bottom: 24px;
+      line-height: 1.75;
+    }
+
+    .email-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .email-link {
+      font-weight: 600;
+      font-size: 0.98rem;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .copy-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .social-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer {
+      padding: 40px 0 56px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .back-top {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .back-top:hover {
+      color: var(--text-primary);
+    }
+
+    /* ---------- 燈箱（點擊看大圖與說明） ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease);
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: min(100%, 1040px);
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+      overflow: hidden;
+      transform: scale(0.97);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .lightbox.is-open .lightbox-dialog {
+      transform: scale(1);
+    }
+
+    .lightbox-media {
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      min-height: 360px;
+      max-height: 82vh;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .lightbox-content {
+      padding: 36px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      overflow-y: auto;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .lightbox-close:hover {
+      background: var(--surface-hover);
+    }
+
+    .lightbox-counter {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .lightbox-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .lightbox-tag {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .lightbox-desc {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+    }
+
+    .lightbox-nav-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .lightbox-nav-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    /* ---------- RWD 響應式調整 ---------- */
+    @media (max-width: 980px) {
+      .showcase-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-main {
+        height: clamp(300px, 52vw, 440px);
+        min-height: 300px;
+      }
+
+      .stage-rail {
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x proximity;
+        padding: 4px 2px 10px;
+      }
+
+      .rail-item {
+        min-width: 240px;
+        flex-shrink: 0;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lightbox-dialog {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+      }
+
+      .lightbox-media {
+        min-height: 240px;
+        max-height: 48vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 32px, var(--container));
+      }
+
+      .nav-wrap {
+        top: 10px;
+        padding-top: 10px;
+      }
+
+      .navbar {
+        padding: 10px 14px 10px 18px;
+        gap: 8px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 2px;
+      }
+
+      .nav-links a {
+        padding: 7px 11px;
+        font-size: 0.88rem;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      /* 手機版直接顯示卡片內文，避免無 hover 裝置漏讀說明 */
+      .work-desc-wrap {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        margin-top: 6px;
+      }
+
+      .stage-caption {
+        padding: 10px 14px;
+      }
+
+      .stage-caption-hint {
+        display: none;
+      }
+
+      .lightbox {
+        padding: 12px;
+      }
+
+      .lightbox-content {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- 1. 頂部導覽列 -->
+  <div class="nav-wrap">
+    <div class="container">
+      <nav class="navbar" id="navbar" aria-label="主導覽列">
+        <a href="#top" class="brand">
+          <span>陳彤慈</span>
+          <span class="brand-sub">Portfolio</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#works">作品</a></li>
+          <li><a href="#about">關於我</a></li>
+          <li><a href="#contact">聯絡</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 2. 首屏自我介紹 + 焦點滑動展示區 -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-intro">
+        <span class="hero-role">3D 建模師 · 角色設定 · 數位插畫師</span>
+        <h1 class="hero-title">陳彤慈</h1>
+        <p class="hero-subtitle">
+          擅長 3D 空間與物件建模、等距微縮場景及原創角色設定，在理性結構與細膩插畫之間尋找純粹而有溫度的視覺平衡。
+        </p>
+        <div class="hero-actions">
+          <a href="#works" class="btn-primary">瀏覽作品 ↓</a>
+          <a href="#contact" class="btn-ghost">聯絡合作</a>
+        </div>
+      </div>
+
+      <!-- 焦點放大展示 + 右側滑動縮圖列表 -->
+      <div class="showcase-stage" aria-label="焦點作品展示">
+        <div
+          class="stage-main"
+          id="stageMain"
+          role="button"
+          tabindex="0"
+          aria-label="點擊放大檢視目前作品"
+        >
+          <img id="stageImage" src="my-portfolio/work-01.png" alt="作品預覽" />
+          <div class="stage-caption">
+            <div>
+              <div class="stage-caption-meta" id="stageMeta">場景與插畫 · Blender 3D</div>
+              <div class="stage-caption-title" id="stageTitle">復古錄影帶出租店 Video Rental</div>
+            </div>
+            <span class="stage-caption-hint">點擊查看大圖與說明 ↗</span>
+          </div>
+        </div>
+
+        <div class="stage-rail" id="stageRail" aria-label="滑動選擇作品"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. 精選作品區（3 欄卡片） -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Selected Works</div>
+            <h2 class="section-title">精選作品</h2>
+          </div>
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="作品分類篩選">
+            <button type="button" class="filter-btn is-active" data-filter="all">全部作品</button>
+            <button type="button" class="filter-btn" data-filter="3D 空間建模">3D 空間建模</button>
+            <button type="button" class="filter-btn" data-filter="場景與插畫">場景與插畫</button>
+            <button type="button" class="filter-btn" data-filter="角色設定">角色設定</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. 關於我與聯絡方式 -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-contact-grid">
+          <div class="about-block">
+            <div class="section-eyebrow">About Me</div>
+            <h2 class="section-title">關於我</h2>
+            <p class="about-text">
+              我是陳彤慈，跨足 3D 空間造型與平面角色插畫的創作者。從 SketchUp
+              建築量體、曲面結構與家具細節建模，到 Blender
+              等距微縮場景與原創角色三視圖設定，我喜歡以乾淨俐落的線條、準確的比例與溫潤的色彩，把想像中的空間和角色具象化。
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Blender 等距場景</span>
+              <span class="skill-tag">SketchUp 空間與家具建模</span>
+              <span class="skill-tag">原創角色三視圖</span>
+              <span class="skill-tag">數位插畫</span>
+              <span class="skill-tag">材質與光影表現</span>
+            </div>
+          </div>
+
+          <div class="contact-block" id="contact">
+            <div class="section-eyebrow">Contact</div>
+            <h2 class="section-title">聯絡方式</h2>
+            <p class="contact-lead">
+              歡迎專案合作、委託繪製、3D 空間建模或作品交流，隨時透過 Email 或社群與我聯繫。
+            </p>
+
+            <div class="email-row">
+              <a
+                href="mailto:tongci.chen@example.com"
+                class="email-link"
+                id="emailText"
+              >tongci.chen@example.com</a>
+              <button type="button" class="copy-btn" id="copyEmailBtn">複製 Email</button>
+            </div>
+
+            <div class="social-list">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >Instagram ↗</a>
+              <a
+                href="https://www.behance.net/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >Behance ↗</a>
+              <a
+                href="https://www.artstation.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >ArtStation ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>© 2026 陳彤慈 Chen Tong-Ci. All rights reserved.</span>
+    <a href="#top" class="back-top">回到頂部 ↑</a>
+  </footer>
+
+  <!-- 燈箱 Modal -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉預覽">
+        ×
+      </button>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-content">
+        <div>
+          <div class="lightbox-counter" id="lightboxCounter">01 / 10</div>
+          <h3 class="lightbox-title" id="lightboxTitle"></h3>
+          <div class="lightbox-tags">
+            <span class="lightbox-tag" id="lightboxCategory"></span>
+            <span class="lightbox-tag" id="lightboxTool"></span>
+          </div>
+          <p class="lightbox-desc" id="lightboxDesc"></p>
+        </div>
+
+        <div class="lightbox-nav">
+          <button type="button" class="lightbox-nav-btn" id="lightboxPrev">← 上一件</button>
+          <button type="button" class="lightbox-nav-btn" id="lightboxNext">下一件 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 讀取 my-portfolio/ 資料夾內的作品圖片與對應介紹
+    const works = [
+      {
+        src: "my-portfolio/work-01.png",
+        title: "復古錄影帶出租店 Video Rental",
+        category: "場景與插畫",
+        tool: "Blender 3D",
+        fit: "cover",
+        summary: "以等距視角構築的復古街角錄影帶出租店，屋頂巨型 VHS 卡帶與暖光路燈營造懷舊氛圍。",
+        description:
+          "以等距微縮建築（Isometric Diorama）為核心的 3D 場景作品。透過屋頂上的巨型錄影帶造型招牌、紅白遮陽棚、戶外咖啡座與單盞暖黃路燈的光影對比，營造寧靜又帶點懷舊電影感的街角小店。"
+      },
+      {
+        src: "my-portfolio/work-05.png",
+        title: "原創角色設定：小鹿少年三視圖",
+        category: "角色設定",
+        tool: "數位插畫 · 角色三視圖",
+        fit: "contain",
+        summary: "包含正、側、背面比例校準的角色設定表，結合柔和莫蘭迪青綠與復古馬戲團剪裁服飾。",
+        description:
+          "為 3D 建模與動畫製作繪製的角色三視圖（Turnaround Sheet）。以森林小鹿為原型，搭配荷葉領襯衫、吊帶短褲與星形鈕扣細節，嚴謹對齊正面、側面與背面的高度與服裝結構。"
+      },
+      {
+        src: "my-portfolio/work-07.png",
+        title: "原創角色設定：貝雷帽橘貓三視圖",
+        category: "角色設定",
+        tool: "數位插畫 · 角色三視圖",
+        fit: "contain",
+        summary: "活潑俏皮的橘貓角色正側背三視圖，以菱格紋領片、耳飾羽毛與層次外套展現個性。",
+        description:
+          "高辨識度的動物擬人化角色設定圖。透過珊瑚紅貝雷帽、藍紫菱格翻領、小貓別針與多層次袖口設計，塑造出充滿舞台感與元氣的角色魅力，並完整呈現正、側、背三視圖。"
+      },
+      {
+        src: "my-portfolio/work-08.png",
+        title: "Merry Christmas 紙雕風節慶插畫",
+        category: "場景與插畫",
+        tool: "數位插畫 · 層次構圖",
+        fit: "contain",
+        summary: "以聖誕樹剪影為框景的層疊紙雕視覺，描繪橘貓在暖爐旁準備禮物的溫馨時刻。",
+        description:
+          "運用立體紙雕投影（Paper-cut）質感呈現的節慶插畫。外層以多層松綠樹形框景創造景深，中央聚焦磚砌壁爐、發光星星與抱著禮物盒的小貓，右上角點綴雪橇與馴鹿，傳遞溫暖的冬夜祝福。"
+      },
+      {
+        src: "my-portfolio/work-02.jpg",
+        title: "弧形木質雙人床組與床邊櫃",
+        category: "3D 空間建模",
+        tool: "SketchUp · 家具建模",
+        fit: "cover",
+        summary: "整合弧形床頭背板、兩側三抽床頭櫃與柔皺織品材質的臥室家具建模練習。",
+        description:
+          "室內設計家具元件建模作品。重點在於弧形木質床頭板與兩側床邊櫃的整合比例，同時運用曲面布料貼圖表現棉被垂墜感與多組抱枕的空間擺放層次。"
+      },
+      {
+        src: "my-portfolio/work-09.jpg",
+        title: "清水模空間與木質迴旋梯",
+        category: "3D 空間建模",
+        tool: "SketchUp · 建築空間",
+        fit: "cover",
+        summary: "從單階踏板陣列、圓柱護欄結構到嵌入清水模樓板的完整螺旋樓梯建築研究。",
+        description:
+          "展現螺旋樓梯從零組件到空間整合的建模流程：左側呈現踏步定位與圓形欄杆複製結構，右側則將木質迴旋梯置入開孔清水模量體中，測試動線與穿透感。"
+      },
+      {
+        src: "my-portfolio/work-10.jpg",
+        title: "大理石檯面木紋收納櫃與邊几",
+        category: "3D 空間建模",
+        tool: "SketchUp · 櫃體設計",
+        fit: "cover",
+        summary: "兩款不同風格的室內收納櫃體建模，測試對開門片開闔角度與異材質搭配。",
+        description:
+          "結合天然木紋箱體與石材檯面的中島櫃（左），搭配內部分層隔板與開啟門片展示內部構造；右側則為極簡白木雙色矮櫃，呈現不同尺度的居家收納語彙。"
+      },
+      {
+        src: "my-portfolio/work-06.jpg",
+        title: "波浪曲面造型牆體尺度研究",
+        category: "3D 空間建模",
+        tool: "SketchUp · 曲面造型",
+        fit: "cover",
+        summary: "透過連續弧線擠出而成的有機波浪隔間牆，比較不同尺度下的光影柔和變化。",
+        description:
+          "探索曲面在空間隔斷中的節奏感。利用連續 S 形曲線生成大尺度的深綠波浪牆面與等比縮小的對照組，觀察光線在曲面轉折處產生的漸層陰影。"
+      },
+      {
+        src: "my-portfolio/work-04.jpg",
+        title: "斜屋頂紅屋與幾何光影研究",
+        category: "3D 空間建模",
+        tool: "SketchUp · 建築量體",
+        fit: "cover",
+        summary: "基礎幾何量體與斜頂小屋的並置練習，觀察屋簷出挑、煙囪與地面投影關係。",
+        description:
+          "建築基礎量體與日照陰影練習。將純白立方體與深紅雙坡屋頂小屋置於同一基準面上，微調屋簷出挑深度與門框內凹細節，驗證不同時段的投影輪廓。"
+      },
+      {
+        src: "my-portfolio/work-03.jpg",
+        title: "複合幾何與旋轉成形元件組",
+        category: "3D 空間建模",
+        tool: "SketchUp · 路徑跟隨",
+        fit: "cover",
+        summary: "涵蓋三角斜坡量體、旋轉車削金屬蓋、交織圖騰與倒角方瓶的綜合造型訓練。",
+        description:
+          "多元幾何指令與路徑跟隨（Follow Me）練習集錦，包含金屬旋轉軸承造型、交織結體、磨砂圓角瓶身與斜面建築原型，建立紮實的精準建模基礎。"
+      }
+    ];
+
+    const stageMain = document.getElementById("stageMain");
+    const stageImage = document.getElementById("stageImage");
+    const stageMeta = document.getElementById("stageMeta");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageRail = document.getElementById("stageRail");
+
+    const worksGrid = document.getElementById("worksGrid");
+    const filterBar = document.getElementById("filterBar");
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxCategory = document.getElementById("lightboxCategory");
+    const lightboxTool = document.getElementById("lightboxTool");
+    const lightboxDesc = document.getElementById("lightboxDesc");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const lightboxPrev = document.getElementById("lightboxPrev");
+    const lightboxNext = document.getElementById("lightboxNext");
+
+    let activeStageIndex = 0;
+    let activeFilter = "all";
+    let lightboxIndex = 0;
+
+    // 更新首屏左側大圖預覽
+    function setStageWork(index) {
+      const item = works[index];
+      if (!item) return;
+      activeStageIndex = index;
+
+      stageMain.classList.add("is-switching");
+      window.setTimeout(() => {
+        stageImage.src = item.src;
+        stageImage.alt = item.title;
+        stageMeta.textContent = `${item.category} · ${item.tool}`;
+        stageTitle.textContent = item.title;
+        stageMain.classList.remove("is-switching");
+      }, 120);
+
+      const railButtons = stageRail.querySelectorAll(".rail-item");
+      railButtons.forEach((btn, idx) => {
+        btn.classList.toggle("is-active", idx === index);
+      });
+    }
+
+    // 渲染右側滑動縮圖列表
+    function renderStageRail() {
+      stageRail.innerHTML = works
+        .map(
+          (item, index) => `
+          <button
+            type="button"
+            class="rail-item ${index === activeStageIndex ? "is-active" : ""}"
+            data-index="${index}"
+            aria-label="預覽 ${item.title}"
+          >
+            <span class="rail-thumb ${item.fit === "contain" ? "is-contain" : ""}">
+              <img src="${item.src}" alt="${item.title}" loading="lazy" />
+            </span>
+            <span class="rail-info">
+              <div class="rail-cat">${item.category}</div>
+              <div class="rail-title">${item.title}</div>
+            </span>
+          </button>
+        `
+        )
+        .join("");
+
+      stageRail.querySelectorAll(".rail-item").forEach((btn) => {
+        const idx = Number(btn.dataset.index);
+        btn.addEventListener("click", () => setStageWork(idx));
+        btn.addEventListener("mouseenter", () => {
+          if (window.matchMedia("(hover: hover)").matches) {
+            setStageWork(idx);
+          }
+        });
+      });
+    }
+
+    // 渲染下方 3 欄作品卡片
+    function renderWorksGrid() {
+      const filtered = works
+        .map((item, originalIndex) => ({ ...item, originalIndex }))
+        .filter((item) => activeFilter === "all" || item.category === activeFilter);
+
+      worksGrid.innerHTML = filtered
+        .map(
+          (item) => `
+          <button
+            type="button"
+            class="work-card"
+            data-index="${item.originalIndex}"
+            aria-label="查看 ${item.title} 大圖與說明"
+          >
+            <div class="work-media ${item.fit === "contain" ? "is-contain" : ""}">
+              <img src="${item.src}" alt="${item.title}" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span>${item.category}</span>
+                <span>${item.tool}</span>
+              </div>
+              <h3 class="work-title">${item.title}</h3>
+              <div class="work-desc-wrap">
+                <p class="work-desc">${item.summary}</p>
+              </div>
+            </div>
+          </button>
+        `
+        )
+        .join("");
+
+      worksGrid.querySelectorAll(".work-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          openLightbox(Number(card.dataset.index));
+        });
+      });
+
+      observeCardsOnScroll();
+    }
+
+    // 對應線框圖：滑動頁面到卡片位置時，自動聚焦呈現內文（觸控與桌面皆柔和流暢）
+    let cardObserver = null;
+    function observeCardsOnScroll() {
+      if (cardObserver) cardObserver.disconnect();
+      const cards = worksGrid.querySelectorAll(".work-card");
+      if (!("IntersectionObserver" in window)) return;
+
+      cardObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-inview");
+            } else {
+              entry.target.classList.remove("is-inview");
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: "-32% 0px -32% 0px",
+          threshold: 0.1
+        }
+      );
+
+      cards.forEach((card) => cardObserver.observe(card));
+    }
+
+    // 分類篩選
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      filterBar.querySelectorAll(".filter-btn").forEach((el) => {
+        el.classList.toggle("is-active", el === btn);
+      });
+      renderWorksGrid();
+    });
+
+    // 燈箱控制
+    function updateLightboxContent() {
+      const item = works[lightboxIndex];
+      if (!item) return;
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.title;
+      lightboxTitle.textContent = item.title;
+      lightboxCategory.textContent = item.category;
+      lightboxTool.textContent = item.tool;
+      lightboxDesc.textContent = item.description;
+      lightboxCounter.textContent = `${String(lightboxIndex + 1).padStart(2, "0")} / ${String(
+        works.length
+      ).padStart(2, "0")}`;
+    }
+
+    function openLightbox(index) {
+      lightboxIndex = index;
+      updateLightboxContent();
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    stageMain.addEventListener("click", () => openLightbox(activeStageIndex));
+    stageMain.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(activeStageIndex);
+      }
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    lightboxPrev.addEventListener("click", () => {
+      lightboxIndex = (lightboxIndex - 1 + works.length) % works.length;
+      updateLightboxContent();
+    });
+
+    lightboxNext.addEventListener("click", () => {
+      lightboxIndex = (lightboxIndex + 1) % works.length;
+      updateLightboxContent();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") {
+        lightboxIndex = (lightboxIndex - 1 + works.length) % works.length;
+        updateLightboxContent();
+      }
+      if (e.key === "ArrowRight") {
+        lightboxIndex = (lightboxIndex + 1) % works.length;
+        updateLightboxContent();
+      }
+    });
+
+    // 導覽列滾動陰影
+    const navbar = document.getElementById("navbar");
+    window.addEventListener(
+      "scroll",
+      () => {
+        navbar.classList.toggle("is-scrolled", window.scrollY > 24);
+      },
+      { passive: true }
+    );
+
+    // 複製 Email
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const emailText = document.getElementById("emailText");
+    copyEmailBtn.addEventListener("click", async () => {
+      const address = emailText.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(address);
+        copyEmailBtn.textContent = "已複製 ✓";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(emailText);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        copyEmailBtn.textContent = "已選取";
+      }
+      window.setTimeout(() => {
+        copyEmailBtn.textContent = "複製 Email";
+      }, 1800);
+    });
+
+    // 初始化頁面
+    renderStageRail();
+    setStageWork(0);
+    renderWorksGrid();
+  </script>
+</body>
+</html>
